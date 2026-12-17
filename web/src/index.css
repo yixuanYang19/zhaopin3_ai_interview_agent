@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
+
+@layer components {
+  /* 通用卡片 */
+  .card {
+    @apply rounded-2xl bg-white shadow-card border border-slate-200/70;
+  }
+  /* 输入框基础样式 */
+  .input-base {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm
+      text-slate-800 placeholder-slate-400 shadow-sm transition
+      focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10
+      disabled:bg-slate-50 disabled:text-slate-400;
+  }
+  /* 按钮：主要 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+      bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white
+      shadow-md transition hover:shadow-lg hover:brightness-110
+      active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60
+      disabled:hover:brightness-100;
+  }
+  /* 按钮：次要 */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+      border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold
+      text-slate-700 transition hover:bg-slate-50 active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* 标签 */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  /* 渐变文字 */
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+}
+
+/* Markdown 渲染样式 */
+.markdown-body {
+  @apply text-sm leading-relaxed text-slate-700;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  @apply mt-4 mb-2 font-semibold text-slate-900;
+}
+.markdown-body h1 {
+  @apply text-lg;
+}
+.markdown-body h2 {
+  @apply text-base;
+}
+.markdown-body h3 {
+  @apply text-sm;
+}
+.markdown-body p {
+  @apply my-2;
+}
+.markdown-body ul {
+  @apply my-2 list-disc pl-5;
+}
+.markdown-body ol {
+  @apply my-2 list-decimal pl-5;
+}
+.markdown-body li {
+  @apply my-1;
+}
+.markdown-body code {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] text-brand-700;
+}
+.markdown-body pre {
+  @apply my-3 overflow-auto rounded-xl bg-slate-900 p-3 text-[13px] text-slate-100;
+}
+.markdown-body pre code {
+  @apply bg-transparent p-0 text-slate-100;
+}
+.markdown-body blockquote {
+  @apply my-3 border-l-4 border-brand-300 pl-3 italic text-slate-600;
+}
+.markdown-body table {
+  @apply my-3 w-full border-collapse text-[13px];
+}
+.markdown-body th,
+.markdown-body td {
+  @apply border border-slate-200 px-3 py-2 text-left;
+}
+.markdown-body th {
+  @apply bg-slate-50 font-semibold;
+}
